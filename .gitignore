@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Large test / reverse-engineering artifacts (not committed)
+original/
+work/
+home/
+captures/*
+!captures/.gitkeep
+
+# Generated binaries / live local config (created by bootstrap.py)
+agent/bin/
+agent/config.json
+agent/com.ding.once.plist
+agent/com.ding.agent.plist
+
+# Runtime sockets / logs / exports
+agent/agent*.sock
+agent/agent.sock
+agent/*.log
+agent/events.jsonl
+agent/replies.jsonl
+agent/exports/
+agent/downloads/
+
+# Ignore prompt temp files/.analysis_prompt.txt
+.analysis_prompt.txt

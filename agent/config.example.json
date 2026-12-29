@@ -1,0 +1,33 @@
+{
+  "uid": "YOUR_DINGTALK_UID",
+  "self_uid": 0,
+  "data_dir": "auto",
+  "decrypted_db": "/tmp/dingtalk_agent_live.db",
+  "events_file": "agent/events.jsonl",
+  "replies_file": "agent/replies.jsonl",
+  "agent_dir": "agent",
+  "target": "installed",
+  "target_app_path": "/Applications/DingTalk.app",
+  "provider": {
+    "type": "command",
+    "command": [
+      "opencode",
+      "run",
+      "-m",
+      "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "--format",
+      "json",
+      "{prompt}"
+    ],
+    "timeout": 180
+  },
+  "auto_reply": {
+    "enabled": false,
+    "cids": [],
+    "context_messages": 20,
+    "settle_seconds": 1.5,
+    "marker": "（这是AI自动回复的）",
+    "system_prompt": "你是我的私人助理。请根据最近聊天记录用中文简洁、礼貌地回复对方最后一条消息，只输出回复正文；回复末尾另起一行加上：（这是AI自动回复的）"
+  },
+  "summary_prompt": "你是一个严谨的中文助理。请总结下面这段钉钉聊天记录：提炼讨论主题、关键结论/决定、待办事项与负责人、需要关注的风险和时间点。不要编造记录中没有的信息。"
+}
