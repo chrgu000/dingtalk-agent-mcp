@@ -277,7 +277,7 @@ def llm_complete(cfg, system_prompt, user_prompt):
     if ptype == "command":
         prompt = system_prompt + "\n\n" + user_prompt
         cmd = [a.replace("{prompt}", prompt) for a in prov["command"]]
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=prov.get("timeout", 180))
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=prov.get("timeout", 180), cwd="/tmp")
         out = p.stdout or ""
         if "--format" in cmd and "json" in cmd:
             texts = []
